@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farm IoT Wireframes</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        // PASTE THE ENTIRE REACT COMPONENT CODE HERE
+        import React, { useState } from 'react';
+        import { Wifi, WifiOff, Droplets, Thermometer, Wind, Camera, Bell, Settings, Users, BarChart3, Zap, Plus, ChevronRight, AlertTriangle, CheckCircle, Activity, TrendingUp, Menu, X } from 'lucide-react';
+
+        const SmartFarmWireframes = () => {
+        const [activeView, setActiveView] = useState('farmer');
+        const [activePage, setActivePage] = useState('dashboard');
+
+        // Sample data
+        const devices = [
+            { id: 1, name: 'Field Sensor A1', status: 'online', moisture: 42, temp: 26.4, humidity: 68 },
+            { id: 2, name: 'Field Sensor B2', status: 'online', moisture: 38, temp: 27.1, humidity: 72 },
+            { id: 3, name: 'Irrigation Pump', status: 'offline', moisture: null, temp: null, humidity: null },
+        ];
+
+        const alerts = [
+            { id: 1, type: 'warning', message: 'Soil moisture below threshold in Field A1', time: '5m ago' },
+            { id: 2, type: 'info', message: 'Irrigation scheduled for 6:00 PM', time: '1h ago' },
+            { id: 3, type: 'critical', message: 'Device B3 offline for 2 hours', time: '2h ago' },
+        ];
+
+        const organizations = [
+            { id: 1, name: 'Green Valley Farms', devices: 12, users: 4, status: 'active', plan: 'Pro' },
+            { id: 2, name: 'Sunrise Agriculture', devices: 8, users: 2, status: 'active', plan: 'Starter' },
+            { id: 3, name: 'Highland Crops Ltd', devices: 24, users: 7, status: 'active', plan: 'Enterprise' },
+        ];
+
+        // Farmer Dashboard
+        const FarmerDashboard = () => (
+            <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">Active Devices</p>
+                    <p className="text-3xl font-bold text-gray-900">8</p>
+                    </div>
+                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <Activity className="w-6 h-6 text-green-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-green-600 mt-2">2 offline</p>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">Avg Soil Moisture</p>
+                    <p className="text-3xl font-bold text-gray-900">42%</p>
+                    </div>
+                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <Droplets className="w-6 h-6 text-blue-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-gray-500 mt-2">Optimal range</p>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">Temperature</p>
+                    <p className="text-3xl font-bold text-gray-900">26°C</p>
+                    </div>
+                    <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                    <Thermometer className="w-6 h-6 text-orange-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-gray-500 mt-2">+2°C from yesterday</p>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">Active Alerts</p>
+                    <p className="text-3xl font-bold text-gray-900">3</p>
+                    </div>
+                    <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                    <Bell className="w-6 h-6 text-red-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-red-600 mt-2">1 critical</p>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-900">Soil Moisture Trends</h3>
+                <select className="px-3 py-1 border border-gray-300 rounded text-sm">
+                    <option>Last 24 hours</option>
+                    <option>Last 7 days</option>
+                    <option>Last 30 days</option>
+                </select>
+                </div>
+                <div className="h-64 bg-gray-50 rounded flex items-center justify-center">
+                <div className="text-center">
+                    <BarChart3 className="w-16 h-16 text-gray-300 mx-auto mb-2" />
+                    <p className="text-sm text-gray-500">Real-time chart visualization</p>
+                    <p className="text-xs text-gray-400">Using fl_chart in Flutter</p>
+                </div>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold text-gray-900">Field Devices</h3>
+                    <button className="text-sm text-green-600 hover:text-green-700 font-medium">View All</button>
+                </div>
+                <div className="space-y-3">
+                    {devices.map(device => (
+                    <div key={device.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center space-x-3">
+                        {device.status === 'online' ? (
+                            <Wifi className="w-5 h-5 text-green-500" />
+                        ) : (
+                            <WifiOff className="w-5 h-5 text-red-500" />
+                        )}
+                        <div>
+                            <p className="text-sm font-medium text-gray-900">{device.name}</p>
+                            <p className="text-xs text-gray-500">{device.status}</p>
+                        </div>
+                        </div>
+                        {device.moisture && (
+                        <div className="flex items-center space-x-4 text-xs">
+                            <span className="text-gray-600">💧 {device.moisture}%</span>
+                            <span className="text-gray-600">🌡️ {device.temp}°C</span>
+                        </div>
+                        )}
+                    </div>
+                    ))}
+                </div>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold text-gray-900">Recent Alerts</h3>
+                    <button className="text-sm text-green-600 hover:text-green-700 font-medium">View All</button>
+                </div>
+                <div className="space-y-3">
+                    {alerts.map(alert => (
+                    <div key={alert.id} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+                        {alert.type === 'critical' && <AlertTriangle className="w-5 h-5 text-red-500 mt-0.5" />}
+                        {alert.type === 'warning' && <AlertTriangle className="w-5 h-5 text-yellow-500 mt-0.5" />}
+                        {alert.type === 'info' && <CheckCircle className="w-5 h-5 text-blue-500 mt-0.5" />}
+                        <div className="flex-1">
+                        <p className="text-sm text-gray-900">{alert.message}</p>
+                        <p className="text-xs text-gray-500 mt-1">{alert.time}</p>
+                        </div>
+                    </div>
+                    ))}
+                </div>
+                </div>
+            </div>
+            </div>
+        );
+
+        // Farmer Analytics Page
+        const FarmerAnalytics = () => (
+            <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900">Analytics & Insights</h2>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Soil Moisture Analysis</h3>
+                <div className="h-64 bg-gradient-to-br from-blue-50 to-blue-100 rounded flex items-center justify-center">
+                    <div className="text-center">
+                    <BarChart3 className="w-12 h-12 text-blue-400 mx-auto mb-2" />
+                    <p className="text-sm text-gray-600">7-Day Moisture Trends</p>
+                    </div>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+                    <div>
+                    <p className="text-xs text-gray-500">Min</p>
+                    <p className="text-lg font-semibold text-gray-900">28%</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Avg</p>
+                    <p className="text-lg font-semibold text-gray-900">42%</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Max</p>
+                    <p className="text-lg font-semibold text-gray-900">58%</p>
+                    </div>
+                </div>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Temperature Distribution</h3>
+                <div className="h-64 bg-gradient-to-br from-orange-50 to-orange-100 rounded flex items-center justify-center">
+                    <div className="text-center">
+                    <Thermometer className="w-12 h-12 text-orange-400 mx-auto mb-2" />
+                    <p className="text-sm text-gray-600">Daily Temperature Range</p>
+                    </div>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+                    <div>
+                    <p className="text-xs text-gray-500">Morning</p>
+                    <p className="text-lg font-semibold text-gray-900">22°C</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Afternoon</p>
+                    <p className="text-lg font-semibold text-gray-900">29°C</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Evening</p>
+                    <p className="text-lg font-semibold text-gray-900">24°C</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">AI Predictions & Insights</h3>
+                <div className="space-y-4">
+                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="flex items-start space-x-3">
+                    <TrendingUp className="w-6 h-6 text-blue-600 mt-1" />
+                    <div>
+                        <h4 className="font-medium text-gray-900">Irrigation Optimization</h4>
+                        <p className="text-sm text-gray-600 mt-1">Based on weather forecast and soil conditions, optimal irrigation time is 6:00 PM today. Expected water savings: 15%</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <div className="flex items-start space-x-3">
+                    <Activity className="w-6 h-6 text-green-600 mt-1" />
+                    <div>
+                        <h4 className="font-medium text-gray-900">Crop Health Status</h4>
+                        <p className="text-sm text-gray-600 mt-1">All monitored zones show healthy growth patterns. Soil nutrient levels are optimal for current crop stage.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <div className="flex items-start space-x-3">
+                    <AlertTriangle className="w-6 h-6 text-yellow-600 mt-1" />
+                    <div>
+                        <h4 className="font-medium text-gray-900">Disease Risk Alert</h4>
+                        <p className="text-sm text-gray-600 mt-1">High humidity levels detected in Field B2. Increased risk of fungal infection in next 48 hours. Recommend preventive measures.</p>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Water Usage Statistics</h3>
+                <div className="h-48 bg-gradient-to-br from-cyan-50 to-cyan-100 rounded flex items-center justify-center">
+                <div className="text-center">
+                    <Droplets className="w-12 h-12 text-cyan-400 mx-auto mb-2" />
+                    <p className="text-sm text-gray-600">Monthly Water Consumption</p>
+                </div>
+                </div>
+            </div>
+            </div>
+        );
+
+        // Farmer Alerts Page
+        const FarmerAlerts = () => (
+            <div className="space-y-6">
+            <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">Alerts & Notifications</h2>
+                <div className="flex items-center space-x-2">
+                <button className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
+                    Mark all as read
+                </button>
+                <button className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
+                    <Settings className="w-4 h-4" />
+                </button>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-red-50 p-4 rounded-lg border border-red-200">
+                <p className="text-sm font-medium text-red-900">Critical</p>
+                <p className="text-3xl font-bold text-red-600">2</p>
+                </div>
+                <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                <p className="text-sm font-medium text-yellow-900">Warning</p>
+                <p className="text-3xl font-bold text-yellow-600">5</p>
+                </div>
+                <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                <p className="text-sm font-medium text-blue-900">Info</p>
+                <p className="text-3xl font-bold text-blue-600">8</p>
+                </div>
+            </div>
+
+            <div className="bg-white rounded-lg border border-gray-200">
+                <div className="p-4 border-b border-gray-200">
+                <div className="flex items-center space-x-2">
+                    <button className="px-3 py-1 bg-gray-900 text-white text-sm rounded">All</button>
+                    <button className="px-3 py-1 text-gray-600 text-sm rounded hover:bg-gray-100">Critical</button>
+                    <button className="px-3 py-1 text-gray-600 text-sm rounded hover:bg-gray-100">Warning</button>
+                    <button className="px-3 py-1 text-gray-600 text-sm rounded hover:bg-gray-100">Info</button>
+                </div>
+                </div>
+
+                <div className="divide-y divide-gray-100">
+                <div className="p-4 hover:bg-gray-50">
+                    <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-red-500 rounded-full mt-2"></div>
+                    <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                        <div>
+                            <h4 className="font-medium text-gray-900">Device Offline - Field Sensor B3</h4>
+                            <p className="text-sm text-gray-600 mt-1">Device has been offline for 2 hours. Last reading: 45% moisture at 2:30 PM</p>
+                            <p className="text-xs text-gray-500 mt-2">2 hours ago • Field B</p>
+                        </div>
+                        <span className="px-2 py-1 bg-red-100 text-red-700 text-xs rounded-full">Critical</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="p-4 hover:bg-gray-50">
+                    <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-red-500 rounded-full mt-2"></div>
+                    <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                        <div>
+                            <h4 className="font-medium text-gray-900">Low Soil Moisture - Field A1</h4>
+                            <p className="text-sm text-gray-600 mt-1">Soil moisture dropped to 28%, below threshold of 30%. Immediate irrigation recommended.</p>
+                            <p className="text-xs text-gray-500 mt-2">5 minutes ago • Field A</p>
+                        </div>
+                        <span className="px-2 py-1 bg-red-100 text-red-700 text-xs rounded-full">Critical</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="p-4 hover:bg-gray-50">
+                    <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full mt-2"></div>
+                    <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                        <div>
+                            <h4 className="font-medium text-gray-900">High Temperature Alert</h4>
+                            <p className="text-sm text-gray-600 mt-1">Temperature reached 34°C in Field C. Consider additional watering or shade measures.</p>
+                            <p className="text-xs text-gray-500 mt-2">1 hour ago • Field C</p>
+                        </div>
+                        <span className="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">Warning</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="p-4 hover:bg-gray-50">
+                    <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full mt-2"></div>
+                    <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                        <div>
+                            <h4 className="font-medium text-gray-900">Battery Low - Solar Panel A2</h4>
+                            <p className="text-sm text-gray-600 mt-1">Solar panel battery at 15%. Cloudy weather expected. Consider backup power.</p>
+                            <p className="text-xs text-gray-500 mt-2">3 hours ago • Field A</p>
+                        </div>
+                        <span className="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">Warning</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="p-4 hover:bg-gray-50">
+                    <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                    <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                        <div>
+                            <h4 className="font-medium text-gray-900">Irrigation Completed Successfully</h4>
+                            <p className="text-sm text-gray-600 mt-1">Scheduled irrigation in Field B completed. Water usage: 450L, Duration: 30 minutes.</p>
+                            <p className="text-xs text-gray-500 mt-2">Yesterday at 6:30 PM • Field B</p>
+                        </div>
+                        <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">Info</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="p-4 hover:bg-gray-50">
+                    <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                    <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                        <div>
+                            <h4 className="font-medium text-gray-900">New Sensor Connected</h4>
+                            <p className="text-sm text-gray-600 mt-1">Field Sensor D1 successfully connected and calibrated. Now monitoring Field D.</p>
+                            <p className="text-xs text-gray-500 mt-2">Yesterday at 2:15 PM • Field D</p>
+                        </div>
+                        <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">Info</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        );
+
+        // Farmer Reports Page
+        const FarmerReports = () => (
+            <div className="space-y-6">
+            <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">Reports</h2>
+                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center space-x-2">
+                <Plus className="w-5 h-5" />
+                <span>Generate Report</span>
+                </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-white p-4 rounded-lg border border-gray-200 cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                    <BarChart3 className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">Daily Summary</h3>
+                <p className="text-sm text-gray-600">Daily sensor readings and alerts</p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border border-gray-200 cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                    <Droplets className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">Water Usage</h3>
+                <p className="text-sm text-gray-600">Irrigation and consumption data</p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border border-gray-200 cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                    <Activity className="w-6 h-6 text-purple-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">Device Performance</h3>
+                <p className="text-sm text-gray-600">Uptime and reliability metrics</p>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Reports</h3>
+                
+                <div className="space-y-3">
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-green-100 rounded flex items-center justify-center">
+                        <BarChart3 className="w-5 h-5 text-green-600" />
+                    </div>
+                    <div>
+                        <p className="font-medium text-gray-900">Weekly Summary - Week 1</p>
+                        <p className="text-sm text-gray-600">Jan 1 - Jan 7, 2026</p>
+                    </div>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                    <span className="text-xs text-gray-500">2 days ago</span>
+                    <ChevronRight className="w-5 h-5 text-gray-400" />
+                    </div>
+                </div>
+
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-blue-100 rounded flex items-center justify-center">
+                        <Droplets className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                        <p className="font-medium text-gray-900">December Water Usage Report</p>
+                        <p className="text-sm text-gray-600">Total: 12,450L across all fields</p>
+                    </div>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                    <span className="text-xs text-gray-500">1 week ago</span>
+                    <ChevronRight className="w-5 h-5 text-gray-400" />
+                    </div>
+                </div>
+
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-orange-100 rounded flex items-center justify-center">
+                        <Thermometer className="w-5 h-5 text-orange-600" />
+                    </div>
+                    <div>
+                        <p className="font-medium text-gray-900">Temperature Analysis - December</p>
+                        <p className="text-sm text-gray-600">Avg: 26°C, Min: 18°C, Max: 35°C</p>
+                    </div>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                    <span className="text-xs text-gray-500">2 weeks ago</span>
+                    <ChevronRight className="w-5 h-5 text-gray-400" />
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Custom Report Builder</h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Report Type</label>
+                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    <option>Daily Summary</option>
+                    <option>Weekly Summary</option>
+                    <option>Monthly Summary</option>
+                    <option>Custom Date Range</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Metrics</label>
+                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    <option>All Metrics</option>
+                    <option>Soil Moisture Only</option>
+                    <option>Temperature Only</option>
+                    <option>Water Usage Only</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
+                    <input type="date" className="w-full px-3 py-2 border border-gray-300 rounded-lg" />
+                </div>
+
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">End Date</label>
+                    <input type="date" className="w-full px-3 py-2 border border-gray-300 rounded-lg" />
+                </div>
+                </div>
+
+                <button className="w-full mt-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium">
+                Generate Custom Report
+                </button>
+            </div>
+            </div>
+        );
+
+        // Farmer Devices Page
+        const FarmerDevices = () => (
+            <div className="space-y-6">
+            <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">My Devices</h2>
+                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center space-x-2">
+                <Plus className="w-5 h-5" />
+                <span>Add Device</span>
+                </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {devices.map(device => (
+                <div key={device.id} className="bg-white p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-2">
+                        {device.status === 'online' ? (
+                        <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                        ) : (
+                        <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                        )}
+                        <span className="text-sm font-medium text-gray-900">{device.status}</span>
+                    </div>
+                    <Settings className="w-5 h-5 text-gray-400 cursor-pointer hover:text-gray-600" />
+                    </div>
+                    
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">{device.name}</h3>
+                    
+                    {device.moisture ? (
+                    <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Soil Moisture</span>
+                        <span className="text-sm font-semibold text-gray-900">{device.moisture}%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-blue-600 h-2 rounded-full" style={{width: `${device.moisture}%`}}></div>
+                        </div>
+                        
+                        <div className="flex items-center justify-between pt-2">
+                        <span className="text-sm text-gray-600">Temperature</span>
+                        <span className="text-sm font-semibold text-gray-900">{device.temp}°C</span>
+                        </div>
+                        
+                        <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Humidity</span>
+                        <span className="text-sm font-semibold text-gray-900">{device.humidity}%</span>
+                        </div>
+                    </div>
+                    ) : (
+                    <div className="text-center py-4">
+                        <p className="text-sm text-gray-500">Device offline</p>
+                        <p className="text-xs text-gray-400 mt-1">Last seen 2 hours ago</p>
+                    </div>
+                    )}
+                    
+                    <button className="w-full mt-4 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm font-medium">
+                    View Details
+                    </button>
+                </div>
+                ))}
+            </div>
+            </div>
+        );
+
+        // Admin Dashboard
+        const AdminDashboard = () => (
+            <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">Total Organizations</p>
+                    <p className="text-3xl font-bold text-gray-900">24</p>
+                    </div>
+                    <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                    <Users className="w-6 h-6 text-purple-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-green-600 mt-2">+3 this month</p>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">Total Devices</p>
+                    <p className="text-3xl font-bold text-gray-900">156</p>
+                    </div>
+                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <Activity className="w-6 h-6 text-blue-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-gray-500 mt-2">142 active</p>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">Monthly Revenue</p>
+                    <p className="text-3xl font-bold text-gray-900">$2.4K</p>
+                    </div>
+                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <TrendingUp className="w-6 h-6 text-green-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-green-600 mt-2">+12% from last month</p>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between">
+                    <div>
+                    <p className="text-sm text-gray-500">System Alerts</p>
+                    <p className="text-3xl font-bold text-gray-900">12</p>
+                    </div>
+                    <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                    <AlertTriangle className="w-6 h-6 text-red-600" />
+                    </div>
+                </div>
+                <p className="text-xs text-red-600 mt-2">3 critical</p>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Platform Health</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm font-medium text-gray-700">API Status</span>
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    </div>
+                    <p className="text-2xl font-bold text-gray-900">99.9%</p>
+                    <p className="text-xs text-gray-600 mt-1">Uptime</p>
+                </div>
+
+                <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm font-medium text-gray-700">MQTT Broker</span>
+                    <Activity className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <p className="text-2xl font-bold text-gray-900">1.2K</p>
+                    <p className="text-xs text-gray-600 mt-1">Messages/sec</p>
+                </div>
+
+                <div className="p-4 bg-purple-50 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm font-medium text-gray-700">Database</span>
+                    <CheckCircle className="w-5 h-5 text-purple-600" />
+                    </div>
+                    <p className="text-2xl font-bold text-gray-900">42ms</p>
+                    <p className="text-xs text-gray-600 mt-1">Avg query time</p>
+                </div>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-900">Organizations</h3>
+                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center space-x-2">
+                    <Plus className="w-5 h-5" />
+                    <span>Add Organization</span>
+                </button>
+                </div>
+                
+                <div className="overflow-x-auto">
+                <table className="w-full">
+                    <thead>
+                    <tr className="border-b border-gray-200">
+                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Organization</th>
+                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Plan</th>
+                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Devices</th>
+                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Users</th>
+                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Status</th>
+                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {organizations.map(org => (
+                        <tr key={org.id} className="border-b border-gray-100 hover:bg-gray-50">
+                        <td className="py-3 px-4">
+                            <p className="text-sm font-medium text-gray-900">{org.name}</p>
+                        </td>
+                        <td className="py-3 px-4">
+                            <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">
+                            {org.plan}
+                            </span>
+                        </td>
+                        <td className="py-3 px-4 text-sm text-gray-600">{org.devices}</td>
+                        <td className="py-3 px-4 text-sm text-gray-600">{org.users}</td>
+                        <td className="py-3 px-4">
+                            <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium">
+                            {org.status}
+                            </span>
+                        </td>
+                        <td className="py-3 px-4">
+                            <button className="text-green-600 hover:text-green-700">
+                            <ChevronRight className="w-5 h-5" />
+                            </button>
+                        </td>
+                        </tr>
+                    ))}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+        );
+
+        // Admin Reports Page
+        const AdminReports = () => (
+            <div className="space-y-6">
+            <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">Platform Reports</h2>
+                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center space-x-2">
+                <Plus className="w-5 h-5" />
+                <span>Generate Report</span>
+                </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="bg-white p-4 rounded-lg border border-gray-200 cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                    <Users className="w-6 h-6 text-purple-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">Organization Report</h3>
+                <p className="text-sm text-gray-600">Customer growth & churn</p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border border-gray-200 cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                    <Activity className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">Device Analytics</h3>
+                <p className="text-sm text-gray-600">Usage and performance stats</p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border border-gray-200 cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                    <TrendingUp className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">Revenue Report</h3>
+                <p className="text-sm text-gray-600">Billing and subscriptions</p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border border-gray-200 cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-3">
+                    <AlertTriangle className="w-6 h-6 text-red-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">System Health</h3>
+                <p className="text-sm text-gray-600">Uptime and incidents</p>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Organization Growth</h3>
+                <div className="h-64 bg-gradient-to-br from-purple-50 to-purple-100 rounded flex items-center justify-center">
+                    <div className="text-center">
+                    <TrendingUp className="w-12 h-12 text-purple-400 mx-auto mb-2" />
+                    <p className="text-sm text-gray-600">Monthly Sign-ups Trend</p>
+                    </div>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+                    <div>
+                    <p className="text-xs text-gray-500">This Month</p>
+                    <p className="text-lg font-semibold text-green-600">+8</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Last Month</p>
+                    <p className="text-lg font-semibold text-gray-900">+5</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Growth</p>
+                    <p className="text-lg font-semibold text-green-600">+60%</p>
+                    </div>
+                </div>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Device Connectivity</h3>
+                <div className="h-64 bg-gradient-to-br from-blue-50 to-blue-100 rounded flex items-center justify-center">
+                    <div className="text-center">
+                    <Activity className="w-12 h-12 text-blue-400 mx-auto mb-2" />
+                    <p className="text-sm text-gray-600">Device Uptime Statistics</p>
+                    </div>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+                    <div>
+                    <p className="text-xs text-gray-500">Online</p>
+                    <p className="text-lg font-semibold text-green-600">142</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Offline</p>
+                    <p className="text-lg font-semibold text-red-600">14</p>
+                    </div>
+                    <div>
+                    <p className="text-xs text-gray-500">Uptime</p>
+                    <p className="text-lg font-semibold text-gray-900">97.2%</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Revenue by Plan</h3>
+                <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm font-medium text-gray-700">Enterprise</span>
+                        <span className="text-sm font-semibold text-gray-900">$1,800/mo</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-purple-600 h-2 rounded-full" style={{width: '75%'}}></div>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm font-medium text-gray-700">Pro</span>
+                        <span className="text-sm font-semibold text-gray-900">$480/mo</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-blue-600 h-2 rounded-full" style={{width: '20%'}}></div>
+                    </div>
+                    </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm font-medium text-gray-700">Starter</span>
+                        <span className="text-sm font-semibold text-gray-900">$120/mo</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-green-600 h-2 rounded-full" style={{width: '5%'}}></div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Export Options</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button className="px-4 py-3 border-2 border-gray-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-all text-left">
+                    <p className="font-medium text-gray-900">CSV Export</p>
+                    <p className="text-xs text-gray-600 mt-1">Spreadsheet format</p>
+                </button>
+
+                <button className="px-4 py-3 border-2 border-gray-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-all text-left">
+                    <p className="font-medium text-gray-900">PDF Report</p>
+                    <p className="text-xs text-gray-600 mt-1">Printable document</p>
+                </button>
+
+                <button className="px-4 py-3 border-2 border-gray-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-all text-left">
+                    <p className="font-medium text-gray-900">JSON Data</p>
+                    <p className="text-xs text-gray-600 mt-1">API integration</p>
+                </button>
+                </div>
+            </div>
+            </div>
+        );
+
+        // Admin Rules Engine Page
+        const AdminRules = () => (
+            <div className="space-y-6">
+            <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">Automation Rules</h2>
+                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center space-x-2">
+                <Plus className="w-5 h-5" />
+                <span>Create Rule</span>
+                </button>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold text-gray-900">Active Rules</h3>
+                    <span className="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full font-medium">12 Active</span>
+                </div>
+
+                <div className="space-y-4">
+                    <div className="p-4 border border-gray-200 rounded-lg hover:border-green-500 transition-colors cursor-pointer">
+                    <div className="flex items-start justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                        <Zap className="w-5 h-5 text-green-600" />
+                        <h4 className="font-medium text-gray-900">Low Moisture Alert</h4>
+                        </div>
+                        <span className="text-xs text-gray-500">Active</span>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">IF soil_moisture less than 30% THEN send SMS alert</p>
+                    <div className="flex items-center space-x-4 text-xs text-gray-500">
+                        <span>Triggered: 24 times</span>
+                        <span>Last: 2h ago</span>
+                    </div>
+                    </div>
+
+                    <div className="p-4 border border-gray-200 rounded-lg hover:border-green-500 transition-colors cursor-pointer">
+                    <div className="flex items-start justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                        <Droplets className="w-5 h-5 text-blue-600" />
+                        <h4 className="font-medium text-gray-900">Auto Irrigation</h4>
+                        </div>
+                        <span className="text-xs text-gray-500">Active</span>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">IF soil_moisture less than 25% THEN activate pump for 30min</p>
+                    <div className="flex items-center space-x-4 text-xs text-gray-500">
+                        <span>Triggered: 18 times</span>
+                        <span>Last: 5h ago</span>
+                    </div>
+                    </div>
+
+                    <div className="p-4 border border-gray-200 rounded-lg hover:border-green-500 transition-colors cursor-pointer">
+                    <div className="flex items-start justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                        <Thermometer className="w-5 h-5 text-orange-600" />
+                        <h4 className="font-medium text-gray-900">High Temperature Warning</h4>
+                        </div>
+                        <span className="text-xs text-gray-500">Active</span>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">IF temperature greater than 35°C THEN send push notification</p>
+                    <div className="flex items-center space-x-4 text-xs text-gray-500">
+                        <span>Triggered: 8 times</span>
+                        <span>Last: 1d ago</span>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Create New Rule</h3>
+                
+                <div className="space-y-4">
+                    <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Rule Name</label>
+                    <input 
+                        type="text" 
+                        placeholder="Enter rule name"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    />
+                    </div>
+
+                    <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Condition</label>
+                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                        <option>Soil Moisture</option>
+                        <option>Temperature</option>
+                        <option>Humidity</option>
+                        <option>Water Flow</option>
+                    </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Operator</label>
+                        <select className="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <option>Less than</option>
+                        <option>Greater than</option>
+                        <option>Equals</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Value</label>
+                        <input 
+                        type="number" 
+                        placeholder="30"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                        />
+                    </div>
+                    </div>
+
+                    <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Action</label>
+                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                        <option>Send SMS Alert</option>
+                        <option>Send Push Notification</option>
+                        <option>Activate Irrigation</option>
+                        <option>Send Email</option>
+                    </select>
+                    </div>
+
+                    <div className="pt-4 space-y-2">
+                    <button className="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium">
+                        Create Rule
+                    </button>
+                    <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">
+                        Test Rule
+                    </button>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        );
+
+        return (
+            <div className="min-h-screen bg-gray-50">
+            <div className="bg-white border-b border-gray-200">
+                <div className="px-4 py-3">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                    <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                        <Droplets className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                        <h1 className="text-xl font-bold text-gray-900">Smart Farm IoT</h1>
+                        <p className="text-xs text-gray-500">Cloud Platform</p>
+                    </div>
+                    </div>
+
+                    <div className="flex items-center space-x-2 bg-gray-100 p-1 rounded-lg">
+                    <button
+                        onClick={() => setActiveView('farmer')}
+                        className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
+                        activeView === 'farmer'
+                            ? 'bg-white text-gray-900 shadow-sm'
+                            : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                    >
+                        Farmer View
+                    </button>
+                    <button
+                        onClick={() => setActiveView('admin')}
+                        className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
+                        activeView === 'admin'
+                            ? 'bg-white text-gray-900 shadow-sm'
+                            : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                    >
+                        Admin View
+                    </button>
+                    </div>
+
+                    <div className="flex items-center space-x-4">
+                    <Bell className="w-6 h-6 text-gray-600 cursor-pointer hover:text-gray-900" />
+                    <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                        <span className="text-sm font-semibold text-green-700">JD</span>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <div className="border-t border-gray-200">
+                <div className="flex items-center space-x-1 px-4">
+                    {activeView === 'farmer' ? (
+                    <>
+                        <button
+                        onClick={() => setActivePage('dashboard')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'dashboard'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Dashboard
+                        </button>
+                        <button
+                        onClick={() => setActivePage('devices')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'devices'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Devices
+                        </button>
+                        <button
+                        onClick={() => setActivePage('analytics')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'analytics'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Analytics
+                        </button>
+                        <button
+                        onClick={() => setActivePage('alerts')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'alerts'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Alerts
+                        </button>
+                        <button
+                        onClick={() => setActivePage('reports')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'reports'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Reports
+                        </button>
+                    </>
+                    ) : (
+                    <>
+                        <button
+                        onClick={() => setActivePage('dashboard')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'dashboard'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Overview
+                        </button>
+                        <button
+                        onClick={() => setActivePage('organizations')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'organizations'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Organizations
+                        </button>
+                        <button
+                        onClick={() => setActivePage('rules')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'rules'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Rules Engine
+                        </button>
+                        <button
+                        onClick={() => setActivePage('system')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'system'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        System
+                        </button>
+                        <button
+                        onClick={() => setActivePage('reports')}
+                        className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
+                            activePage === 'reports'
+                            ? 'border-green-600 text-green-600'
+                            : 'border-transparent text-gray-600 hover:text-gray-900'
+                        }`}
+                        >
+                        Reports
+                        </button>
+                    </>
+                    )}
+                </div>
+                </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-4 py-6">
+                {activeView === 'farmer' ? (
+                <>
+                    {activePage === 'dashboard' && <FarmerDashboard />}
+                    {activePage === 'devices' && <FarmerDevices />}
+                    {activePage === 'analytics' && <FarmerAnalytics />}
+                    {activePage === 'alerts' && <FarmerAlerts />}
+                    {activePage === 'reports' && <FarmerReports />}
+                </>
+                ) : (
+                <>
+                    {activePage === 'dashboard' && <AdminDashboard />}
+                    {activePage === 'organizations' && <AdminDashboard />}
+                    {activePage === 'rules' && <AdminRules />}
+                    {activePage === 'system' && <AdminDashboard />}
+                    {activePage === 'reports' && <AdminReports />}
+                </>
+                )}
+            </div>
+            </div>
+        );
+        };
+
+        export default SmartFarmWireframes;
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SmartFarmWireframes />);
+    </script>
+</body>
+</html>
